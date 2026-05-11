@@ -1,0 +1,798 @@
+/* =========================================================
+           1. CSS CUSTOM PROPERTIES (VARIABLES)
+           We define colors here ONCE so we can reuse them easily.
+           Changing one value updates the entire page.
+           ========================================================= */
+        :root {
+            /* Deep dark backgrounds */
+            --bg-dark: #0b0f19;         /* Main page background - very dark navy */
+            --bg-card: #111827;         /* Slightly lighter dark for cards/nav */
+            --bg-input: #1f2937;        /* Input field backgrounds */
+            
+            /* Light section background */
+            --bg-light: #f8fafc;        /* Off-white for the features section */
+            
+            /* Accent colors - Emerald & Teal (fresh, modern SaaS feel) */
+            --accent: #10b981;          /* Primary emerald green */
+            --accent-hover: #059669;    /* Darker emerald for hover states */
+            --accent-glow: rgba(16, 185, 129, 0.15); /* Transparent green for glows */
+            
+            /* Text colors */
+            --text-light: #f8fafc;      /* Almost white - for headings on dark */
+            --text-muted: #94a3b8;      /* Grayish - for paragraphs on dark */
+            --text-dark: #0f172a;       /* Dark slate - for text on light backgrounds */
+            --text-dark-muted: #64748b; /* Gray - for text on light backgrounds */
+            
+            /* Utility */
+            --border: #1f2937;          /* Subtle borders on dark backgrounds */
+            --radius: 12px;             /* Consistent rounded corners */
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* Soft deep shadow */
+        }
+
+        /* =========================================================
+           2. RESET & BASE STYLES
+           Remove default browser spacing and set consistent basics.
+           ========================================================= */
+        * {
+            margin: 0;          /* Remove default margins from all elements */
+            padding: 0;         /* Remove default padding */
+            box-sizing: border-box; /* Padding and border won't increase width */
+        }
+
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling when clicking anchor links */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark); /* Use our dark variable */
+            color: var(--text-light);         /* Default text color */
+            line-height: 1.6;                 /* Comfortable reading spacing */
+            overflow-x: hidden;               /* Prevent horizontal scroll */
+        }
+
+        /* =========================================================
+           3. REUSABLE WRAPPER
+           This class centers content and limits how wide it gets.
+           We reuse this inside every section.
+           ========================================================= */
+        .wrapper {
+            width: 100%;                /* Take full width of parent */
+            max-width: 1200px;          /* But never wider than 1200px */
+            margin-left: auto;          /* Auto margin left = push to center */
+            margin-right: auto;         /* Auto margin right = push to center */
+            padding-left: 24px;         /* Breathing room on small screens */
+            padding-right: 24px;        /* Breathing room on small screens */
+        }
+
+        /* =========================================================
+           4. NAVIGATION BAR
+           Uses Flexbox to split Logo (left) and Links (right).
+           Position sticky keeps it at top when scrolling.
+           ========================================================= */
+        .navbar {
+            background-color: var(--bg-card); /* Dark card background */
+            border-bottom: 1px solid var(--border); /* Subtle bottom line */
+            position: sticky;           /* Sticks to top when you scroll past */
+            top: 0;                     /* Stick to the very top */
+            z-index: 1000;              /* Stay above all other content */
+            backdrop-filter: blur(10px); /* Frosted glass effect (modern browsers) */
+        }
+
+        .navbar .wrapper {
+            /* FLEXBOX: arrange children in a row */
+            display: flex;
+            justify-content: space-between; /* Logo left, links right */
+            align-items: center;            /* Vertically center everything */
+            height: 80px;                   /* Fixed nav height */
+        }
+
+        /* Logo text styling */
+        .logo {
+            font-size: 1.5rem;          /* 24px equivalent */
+            font-weight: 700;           /* Bold */
+            color: var(--text-light);
+            text-decoration: none;      /* Remove underline from link */
+            letter-spacing: -0.5px;     /* Tighten spacing for modern look */
+        }
+
+        /* The accent dot after the logo name */
+        .logo span {
+            color: var(--accent);       /* Emerald green dot */
+        }
+
+        /* Navigation links container */
+        .nav-links {
+            /* FLEXBOX: horizontal list */
+            display: flex;
+            list-style: none;           /* Remove bullet points */
+            gap: 40px;                  /* Space between each link */
+            align-items: center;        /* Center links vertically */
+        }
+
+        /* Individual nav link styling */
+        .nav-links a {
+            color: var(--text-muted);   /* Muted gray color */
+            text-decoration: none;      /* No underline */
+            font-weight: 500;           /* Medium weight */
+            font-size: 0.95rem;
+            transition: color 0.3s ease; /* Smooth color change on hover */
+        }
+
+        /* When mouse hovers over nav link */
+        .nav-links a:hover {
+            color: var(--text-light);   /* Brighten to white */
+        }
+
+        /* Call-to-action button inside nav */
+        .nav-cta {
+            background-color: var(--accent);
+            color: #ffffff !important;  /* White text, !important overrides other rules */
+            padding: 10px 24px;         /* Vertical and horizontal padding */
+            border-radius: 8px;         /* Rounded button corners */
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px); /* Slight lift effect */
+        }
+
+        /* =========================================================
+           5. HERO SECTION
+           Big bold introduction. Flexbox centers content.
+           Background stays dark.
+           ========================================================= */
+        .hero {
+            /* Gradient overlay on top of dark color for depth */
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #0f172a 100%);
+            padding: 120px 0 100px;     /* Large top/bottom padding */
+            text-align: center;         /* Center all text inside */
+            position: relative;         /* Needed for absolute positioned decorations */
+            overflow: hidden;           /* Hide anything spilling out */
+        }
+
+        /* Decorative blurred circle behind hero (visual flair) */
+        .hero::before {
+            content: '';                /* Required for pseudo-elements */
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: var(--accent-glow);
+            border-radius: 50%;         /* Makes it a circle */
+            filter: blur(100px);        /* Soft glow effect */
+            z-index: 0;                 /* Behind the text */
+        }
+
+        /* Ensure hero content sits above the glow */
+        .hero .wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Small eyebrow text above main headline */
+        .eyebrow {
+            display: inline-block;      /* Allows padding and background */
+            background-color: rgba(16, 185, 129, 0.1); /* Transparent emerald */
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 100px;       /* Pill shape */
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;  /* ALL CAPS */
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem); /* Responsive font: min, preferred, max */
+            font-weight: 800;           /* Extra bold */
+            line-height: 1.1;           /* Tight line height for headlines */
+            margin-bottom: 24px;
+            max-width: 800px;           /* Don't let headline get too wide */
+            margin-left: auto;          /* Center the constrained headline */
+            margin-right: auto;
+        }
+
+        /* Gradient text effect on the brand name */
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent), #34d399);
+            -webkit-background-clip: text;      /* Clip background to text shape */
+            -webkit-text-fill-color: transparent; /* Make text see-through to show gradient */
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;        /* Centered with bottom margin */
+        }
+
+        /* Hero buttons container */
+        .hero-buttons {
+            /* FLEXBOX: row of buttons */
+            display: flex;
+            gap: 16px;                  /* Space between buttons */
+            justify-content: center;    /* Center horizontally */
+            flex-wrap: wrap;            /* Stack on very small screens */
+        }
+
+        /* Primary button (filled) */
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #059669);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Secondary button (outline) */
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-light);
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid var(--border); /* Subtle border */
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+
+        /* =========================================================
+           6. TRUST BAR (Social Proof)
+           Shows logos or trust badges. Flexbox row.
+           ========================================================= */
+        .trust {
+            background-color: var(--bg-card);
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust .wrapper {
+            /* FLEXBOX: space out the trust items */
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;            /* Wrap to next line on small screens */
+        }
+
+        .trust-item {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.6;               /* Muted appearance */
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           7. FEATURES SECTION
+           Light background to break up the dark theme.
+           Uses CSS Grid for the cards.
+           ========================================================= */
+        .features {
+            background-color: var(--bg-light); /* Switch to light background */
+            padding: 100px 0;
+        }
+
+        /* Section header styling */
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-dark);    /* Dark text for light background */
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-dark-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* CSS GRID: 3 equal columns for feature cards */
+        .features-grid {
+            display: grid;
+            /* repeat(3, 1fr) = 3 columns, each taking 1 fraction of space */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;                  /* Space between cards */
+        }
+
+        /* Individual feature card */
+        .feature-card {
+            background-color: #ffffff;  /* Pure white cards */
+            padding: 40px 32px;
+            border-radius: var(--radius);
+            border: 1px solid #e2e8f0;  /* Very light border */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Lift card slightly on hover */
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Icon container */
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent), #34d399);
+            border-radius: 12px;
+            /* FLEXBOX: center the emoji/icon inside */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: var(--text-dark);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-dark-muted);
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           8. HOW IT WORKS / STEPS SECTION
+           Returns to dark theme. Shows 3 steps in a row.
+           ========================================================= */
+        .steps {
+            background-color: var(--bg-dark);
+            padding: 100px 0;
+        }
+
+        /* Override section header colors for dark background */
+        .steps .section-header h2 {
+            color: var(--text-light);
+        }
+
+        .steps .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* CSS GRID for steps */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        /* Connecting line between steps (visible on desktop) */
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 30px;                  /* Align with number circles */
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;                 /* Above the connecting line */
+        }
+
+        /* Numbered circle */
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--bg-card);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            border-radius: 50%;         /* Perfect circle */
+            font-size: 1.5rem;
+            font-weight: 700;
+            /* FLEXBOX: center number inside circle */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .step h3 {
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           9. CALL-OUT / FORM SECTION
+           This integrates the form from earlier.
+           Dark card floating over a subtle gradient background.
+           ========================================================= */
+        .cta-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #0f172a 50%, var(--bg-dark) 100%);
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* Large centered card holding the form */
+        .form-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;        /* Extra rounded */
+            padding: 64px 48px;
+            max-width: 800px;
+            margin: 0 auto;             /* Center the card */
+            box-shadow: var(--shadow);
+        }
+
+        .form-card .section-header {
+            margin-bottom: 48px;
+        }
+
+        .form-card .section-header h2 {
+            color: var(--text-light);
+            font-size: 2rem;
+        }
+
+        .form-card .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* The form itself uses CSS GRID */
+        .contact-form {
+            display: grid;
+            /* 2 equal columns */
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;                  /* Space between fields */
+        }
+
+        /* Form group = label + input pair */
+        .form-group {
+            /* FLEXBOX: stack label above input */
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Make certain fields span both columns */
+        .form-group.full-width {
+            grid-column: 1 / -1;        /* Start at 1, end at last column */
+        }
+
+        .form-group label {
+            font-size: 0.875rem;        /* 14px */
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* Required asterisk color */
+        .required {
+            color: #ef4444;             /* Red */
+            margin-left: 2px;
+        }
+
+        /* Input, select, textarea base styles */
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 14px 16px;
+            background-color: var(--bg-input); /* Dark input background */
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-light);   /* Light text for dark bg */
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+        }
+
+        /* Placeholder text color */
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #4b5563;             /* Medium gray placeholder */
+        }
+
+        /* Focus state: emerald glow */
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;              /* Remove default browser outline */
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* Custom dropdown arrow for select */
+        .form-group select {
+            appearance: none;           /* Remove default arrow */
+            /* SVG arrow in emerald color */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2310b981' viewBox='0 0 16 16'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 48px;
+            cursor: pointer;
+        }
+
+        /* Textarea specific */
+        .form-group textarea {
+            resize: vertical;           /* User can only drag height */
+            min-height: 120px;
+        }
+
+        /* Radio buttons container */
+        .radio-group {
+            /* FLEXBOX: horizontal row of options */
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 4px;
+        }
+
+        .radio-option {
+            /* FLEXBOX: align radio with label text */
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent); /* Tint the radio button emerald */
+            cursor: pointer;
+        }
+
+        /* Checkbox styling */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;             /* Prevent checkbox from shrinking */
+        }
+
+        .checkbox-group label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        /* Submit button inside form */
+        .submit-btn {
+            grid-column: 1 / -1;        /* Full width across grid */
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent), #059669);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        /* =========================================================
+           10. FOOTER
+           Simple, clean, dark.
+           ========================================================= */
+        .footer {
+            background-color: #080c14;  /* Even darker than main bg */
+            border-top: 1px solid var(--border);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            /* CSS GRID: 4 columns for footer links */
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 16px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;           /* No bullets */
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Bottom bar with copyright */
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 30px;
+            text-align: center;
+            color: #475569;             /* Darker gray */
+            font-size: 0.9rem;
+        }
+
+        /* =========================================================
+           11. MEDIA QUERIES (RESPONSIVE DESIGN)
+           These rules ONLY apply when screen is 768px or narrower.
+           ========================================================= */
+        @media screen and (max-width: 768px) {
+            
+            /* NAVBAR: Stack logo and links vertically */
+            .navbar .wrapper {
+                flex-direction: column;
+                height: auto;
+                padding-top: 16px;
+                padding-bottom: 16px;
+                gap: 16px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            /* HERO: Reduce padding */
+            .hero {
+                padding: 80px 0 60px;
+            }
+
+            /* FEATURES GRID: 1 column instead of 3 */
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* STEPS GRID: 1 column */
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            /* Hide the connecting line on mobile */
+            .steps-grid::before {
+                display: none;
+            }
+
+            /* FORM GRID: Stack to 1 column */
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+
+            /* Full-width class no longer needed since it's already 1 col */
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            /* Reduce form card padding */
+            .form-card {
+                padding: 40px 24px;
+            }
+
+            /* FOOTER GRID: Stack to 2 columns then 1 */
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;    /* Brand spans full width */
+            }
+        }
+
+        /* Even smaller screens (phones under 480px) */
+        @media screen and (max-width: 480px) {
+            
+            .footer-grid {
+                grid-template-columns: 1fr; /* Single column */
+            }
+
+            .hero-buttons {
+                flex-direction: column;     /* Stack buttons */
+                width: 100%;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;                /* Full width buttons */
+                text-align: center;
+            }
+
+            .radio-group {
+                flex-direction: column;     /* Stack radio options */
+                gap: 12px;
+            }
+        }
+
+        /* Respect user's motion preferences (accessibility) */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }

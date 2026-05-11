@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding so special characters render correctly -->
+    <meta charset="UTF-8">
+    
+    <!-- Viewport meta: makes the page responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Title appears in the browser tab -->
+    <title>NexusFlow — Work Smarter Together</title>
+        <link rel= 'stylesheet' href="css/style.css">
+    
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar">
+        <div class="wrapper">
+            <!-- Logo as a link back to top -->
+            <a href="#" class="logo">NexusFlow<span>.</span></a>
+            
+            <!-- Navigation links -->
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <!-- CTA inside nav -->
+                <li><a href="#contact" class="nav-cta">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+        <div class="wrapper">
+            <!-- Small pill-shaped tag above headline -->
+            <div class="eyebrow">New: AI-Powered Workspaces</div>
+            
+            <!-- Main headline with gradient accent on brand name -->
+            <h1>Work Smarter with <span class="gradient-text">NexusFlow</span></h1>
+            
+            <!-- Subtitle paragraph -->
+            <p>The all-in-one collaboration platform that helps teams plan, track, and ship projects faster than ever before.</p>
+            
+            <!-- Two call-to-action buttons -->
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Start Free Trial</a>
+                <a href="#features" class="btn-secondary">Explore Features</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRUST BAR ==================== -->
+    <section class="trust">
+        <div class="wrapper">
+            <!-- Fake company names for social proof -->
+            <div class="trust-item">Spotify</div>
+            <div class="trust-item">Netflix</div>
+            <div class="trust-item">Airbnb</div>
+            <div class="trust-item">Stripe</div>
+            <div class="trust-item">Notion</div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURES SECTION ==================== -->
+    <section class="features" id="features">
+        <div class="wrapper">
+            <!-- Section header -->
+            <div class="section-header">
+                <h2>Everything your team needs</h2>
+                <p>Powerful features to help you manage projects, collaborate in real-time, and hit your deadlines.</p>
+            </div>
+            
+            <!-- 3-column grid of feature cards -->
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-time Sync</h3>
+                    <p>See changes instantly as your teammates edit. No more version conflicts or outdated files.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Bank-grade Security</h3>
+                    <p>Enterprise-ready security with SOC2 compliance, SSO, and end-to-end encryption built-in.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Smart Analytics</h3>
+                    <p>Track team velocity, project health, and bottlenecks with beautiful dashboards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="steps" id="how-it-works">
+        <div class="wrapper">
+            <div class="section-header">
+                <h2>Get started in minutes</h2>
+                <p>No complex setup. No credit card required. Just sign up and start shipping.</p>
+            </div>
+            
+            <!-- 3 steps in a grid -->
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Workspace</h3>
+                    <p>Set up your team workspace in seconds. Invite colleagues with a simple link.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Add Projects</h3>
+                    <p>Organize work into projects, lists, and tasks. Customize workflows to fit your style.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Ship Faster</h3>
+                    <p>Collaborate seamlessly, track progress, and celebrate wins together as a team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FORM / CTA SECTION ==================== -->
+    <section class="cta-section" id="contact">
+        <div class="wrapper">
+            <!-- Form sits inside a styled card -->
+            <div class="form-card">
+                <div class="section-header">
+                    <h2>Ready to transform your workflow?</h2>
+                    <p>Fill out the form below and our team will get you set up with a free 14-day trial.</p>
+                </div>
+                
+                <!-- The contact form using CSS Grid -->
+                <form class="contact-form" action="#" method="POST">
+                    
+                    <!-- First Name -->
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Jane" required>
+                    </div>
+                    
+                    <!-- Last Name -->
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                    </div>
+                    
+                    <!-- Work Email -->
+                    <div class="form-group">
+                        <label for="email">Work Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+                    </div>
+                    
+                    <!-- Company -->
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company" placeholder="Acme Inc.">
+                    </div>
+                    
+                    <!-- Team Size Dropdown -->
+                    <div class="form-group">
+                        <label for="teamSize">Team Size <span class="required">*</span></label>
+                        <select id="teamSize" name="teamSize" required>
+                            <option value="" disabled selected>Select team size...</option>
+                            <option value="1-10">1-10 people</option>
+                            <option value="11-50">11-50 people</option>
+                            <option value="51-200">51-200 people</option>
+                            <option value="200+">200+ people</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Interest Dropdown -->
+                    <div class="form-group">
+                        <label for="interest">I'm interested in... <span class="required">*</span></label>
+                        <select id="interest" name="interest" required>
+                            <option value="" disabled selected>Select a topic...</option>
+                            <option value="trial">Free Trial</option>
+                            <option value="demo">Live Demo</option>
+                            <option value="sales">Sales Inquiry</option>
+                            <option value="support">Support</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Priority Radio Buttons (full width) -->
+                    <div class="form-group full-width">
+                        <label>Urgency Level</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="urgency" value="low" checked>
+                                Just browsing
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="urgency" value="medium">
+                                This month
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="urgency" value="high">
+                                ASAP — Ready to buy
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Message Textarea (full width) -->
+                    <div class="form-group full-width">
+                        <label for="message">Tell us about your needs <span class="required">*</span></label>
+                        <textarea id="message" name="message" placeholder="What are you currently struggling with?" required></textarea>
+                    </div>
+                    
+                    <!-- Terms Checkbox (full width) -->
+                    <div class="form-group full-width">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                I agree to the <a href="#">Privacy Policy</a> and processing of my personal data for this inquiry.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">Request Your Free Trial →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="wrapper">
+            <!-- Footer grid: brand + 3 link columns -->
+            <div class="footer-grid">
+                <!-- Brand column (wider) -->
+                <div class="footer-brand">
+                    <a href="#" class="logo">NexusFlow<span>.</span></a>
+                    <p>The modern workspace for teams that ship. Built for speed, designed for collaboration.</p>
+                </div>
+                
+                <!-- Product links -->
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Changelog</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Company links -->
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal links -->
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Copyright bar -->
+            <div class="footer-bottom">
+                <p> 2026 NexusFlow Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
